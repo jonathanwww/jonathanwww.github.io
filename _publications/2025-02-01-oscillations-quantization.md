@@ -12,5 +12,3 @@ citation: 'Wenshøj, J., Pepin, B., & Selvan, R. (2025). &quot;Oscillations Make
 ---
 
 Weight oscillations observed during Quantization-Aware Training (QAT) are often treated as undesirable side-effects of the Straight-Through Estimator. Through a theoretical analysis and a novel oscillation-inducing regularizer, we show that weight oscillations are in fact an important mechanism behind quantization robustness, enabling models trained with our regularizer to match QAT performance using simple post-training quantization.
-
-[arXiv:2502.00490](https://arxiv.org/abs/2502.00490)

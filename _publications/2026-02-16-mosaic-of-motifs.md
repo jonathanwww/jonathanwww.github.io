@@ -13,5 +13,3 @@ citation: 'Bakhtiarifard, P., Chen, T., Wenshøj, J., Dam, E. B., & Selvan, R. (
 ---
 
 To understand why deep neural networks are so compressible, we investigate their algorithmic (Kolmogorov) complexity and introduce Mosaic-of-Motifs (MoMos), a constrained parameterization that partitions weights into reusable motifs arranged in a mosaic pattern. MoMos actively lowers algorithmic complexity during training while maintaining unconstrained model performance.
-
-[arXiv:2602.14896](https://arxiv.org/abs/2602.14896) | [Code (GitHub)](https://github.com/saintslab/MoMos)

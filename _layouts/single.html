@@ -48,18 +48,44 @@ layout: default
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}    
+        {% if page.collection == 'publications' %}
+          {% if page.paperurl or page.codeurl or page.slidesurl or page.bibtexurl %}
+          <div class="pub-action-bar">
+            {% if page.paperurl %}
+              <a class="pub-btn pub-btn--primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">
+                {% if page.paperurl contains "arxiv.org" %}<i class="ai ai-arxiv" aria-hidden="true"></i> arXiv{% else %}<i class="fas fa-file-lines" aria-hidden="true"></i> Paper{% endif %}
+              </a>
+            {% endif %}
+            {% if page.codeurl %}
+              <a class="pub-btn" href="{{ page.codeurl }}" target="_blank" rel="noopener">
+                <i class="fab fa-github" aria-hidden="true"></i> Code
+              </a>
+            {% endif %}
+            {% if page.slidesurl %}
+              <a class="pub-btn" href="{{ page.slidesurl }}" target="_blank" rel="noopener">
+                <i class="fas fa-display" aria-hidden="true"></i> Slides
+              </a>
+            {% endif %}
+            {% if page.bibtexurl %}
+              <a class="pub-btn" href="{{ page.bibtexurl }}" target="_blank" rel="noopener">
+                <i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX
+              </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        {% endif %}
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% include /components/citations.html
-            citation=page.citation
-            paperurl=page.paperurl
-            slidesurl=page.slidesurl
-            bibtexurl=page.bibtexurl
-        %}         
+        {% if page.citation %}
+        <div class="pub-citation">
+          <div class="pub-citation__label">Citation</div>
+          <p class="pub-citation__text">{{ page.citation }}</p>
+        </div>
+        {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>

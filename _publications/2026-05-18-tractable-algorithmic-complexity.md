@@ -12,5 +12,3 @@ citation: 'Bakhtiarifard, P., Wilson, S. N., Afifi, M. H. A., Wenshøj, J., & Se
 ---
 
 We introduce Quantized Block Decomposition (QuBD), a scalable estimator of Kolmogorov–Chaitin–Solomonoff algorithmic complexity for real-valued deep neural network weights. Using QuBD across bit-planes, we show that algorithmic complexity decreases during learning, increases during overfitting, tracks grokking, and correlates strongly with generalization.
-
-[arXiv:2605.15551](https://arxiv.org/abs/2605.15551)
