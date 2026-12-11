@@ -27,6 +27,9 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
+          {% if page.collection == 'publications' %}
+            <p class="project-back"><a href="/publications/">&larr; All Publications</a></p>
+          {% endif %}
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
@@ -50,7 +53,7 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}    
         {% if page.collection == 'publications' %}
-          {% if page.paperurl or page.codeurl or page.slidesurl or page.bibtexurl %}
+          {% if page.paperurl or page.codeurl or page.slidesurl or page.bibtex or page.bibtexurl %}
           <div class="pub-action-bar">
             {% if page.paperurl %}
               <a class="pub-btn pub-btn--primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">
@@ -67,7 +70,11 @@ layout: default
                 <i class="fas fa-display" aria-hidden="true"></i> Slides
               </a>
             {% endif %}
-            {% if page.bibtexurl %}
+            {% if page.bibtex %}
+              <button type="button" class="pub-btn" data-copy-bibtex="{{ page.bibtex | strip | escape }}">
+                <i class="fas fa-quote-right" aria-hidden="true"></i> <span>Copy BibTeX</span>
+              </button>
+            {% elsif page.bibtexurl %}
               <a class="pub-btn" href="{{ page.bibtexurl }}" target="_blank" rel="noopener">
                 <i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX
               </a>
@@ -81,10 +88,18 @@ layout: default
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% if page.citation %}
+        {% if page.citation or page.bibtex %}
         <div class="pub-citation">
           <div class="pub-citation__label">Citation</div>
+          {% if page.citation %}
           <p class="pub-citation__text">{{ page.citation }}</p>
+          {% endif %}
+          {% if page.bibtex %}
+          <details class="pub-bibtex">
+            <summary>Show BibTeX</summary>
+            <pre class="pub-bibtex__code"><code>{{ page.bibtex | strip | escape }}</code></pre>
+          </details>
+          {% endif %}
         </div>
         {% endif %}
 
@@ -100,7 +115,9 @@ layout: default
 
       {% if page.share %}{% include social-share.html %}{% endif %}
 
-      {% include post_pagination.html %}
+      {% if page.collection == 'posts' %}
+        {% include post_pagination.html %}
+      {% endif %}
     </div>
 
     {% if site.comments.provider and page.comments %}

@@ -10,6 +10,14 @@ venue: 'Transactions on Machine Learning Research (TMLR)'
 paperurl: 'https://arxiv.org/abs/2502.00490'
 codeurl: 'https://github.com/saintslab/osc_reg'
 citation: 'Wenshøj, J., Pepin, B., & Selvan, R. (2025). &quot;Oscillations Make Neural Networks Robust to Quantization.&quot; <i>Transactions on Machine Learning Research (TMLR)</i>.'
+bibtex: |
+  @article{wenshoj2025oscillations,
+    title={Oscillations Make Neural Networks Robust to Quantization},
+    author={Wensh{\o}j, Jonathan and Pepin, Bob and Selvan, Raghavendra},
+    journal={Transactions on Machine Learning Research},
+    year={2025},
+    url={https://arxiv.org/abs/2502.00490}
+  }
 ---
 
 Weight oscillations observed during Quantization-Aware Training (QAT) are often treated as undesirable side-effects of the Straight-Through Estimator. Through a theoretical analysis and a novel oscillation-inducing regularizer, we show that weight oscillations are in fact an important mechanism behind quantization robustness, enabling models trained with our regularizer to match QAT performance using simple post-training quantization.

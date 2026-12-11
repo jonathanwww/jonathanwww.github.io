@@ -426,6 +426,47 @@ $(document).ready(function () {
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
 
+  // Copy BibTeX button (delegated so it works after PJAX page slides)
+  document.addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-copy-bibtex]');
+    if (!btn) return;
+    const bibtex = btn.getAttribute('data-copy-bibtex');
+    if (!bibtex) return;
+
+    function showCopied() {
+      const label = btn.querySelector('span');
+      const icon = btn.querySelector('i');
+      if (label) label.textContent = 'Copied!';
+      if (icon) {
+        icon.classList.remove('fa-quote-right');
+        icon.classList.add('fa-check');
+      }
+      setTimeout(function () {
+        if (label) label.textContent = 'Copy BibTeX';
+        if (icon) {
+          icon.classList.remove('fa-check');
+          icon.classList.add('fa-quote-right');
+        }
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bibtex).then(showCopied).catch(function () {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = bibtex;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showCopied();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
   // Follow menu drop down (mobile sidebar)
   $(".author__urls-wrapper button").on("click", function () {
     $(".author__urls").fadeToggle("fast", function () {});
