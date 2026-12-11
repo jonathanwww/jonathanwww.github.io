@@ -158,8 +158,7 @@ function setupHeadingPermalinks(root) {
     if (p === "/") return 0;
     if (p.startsWith("/publications/") || p.startsWith("/publication/")) return 1;
     if (p.startsWith("/projects/")) return 2;
-    if (p.startsWith("/year-archive/") || p.startsWith("/posts/") || /^\/\d{4}\//.test(p)) return 3;
-    if (p.startsWith("/cv/")) return 4;
+    if (p.startsWith("/cv/")) return 3;
     return -1;
   }
 
@@ -175,6 +174,10 @@ function setupHeadingPermalinks(root) {
       if (fromIdx === 1) {
         if (fromP === "/publications/" && toP.startsWith("/publication/")) return "right";
         if (fromP.startsWith("/publication/") && toP === "/publications/") return "left";
+      }
+      if (fromIdx === 2) {
+        if (fromP === "/projects/" && toP.startsWith("/projects/")) return "right";
+        if (fromP.startsWith("/projects/") && toP === "/projects/") return "left";
       }
     }
     return "right";

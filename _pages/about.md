@@ -11,21 +11,23 @@ I am an MSc student in Computer Science and Research Assistant at the [Departmen
 
 My research sits at the intersection of **model compression**, **algorithmic complexity**, and **recursive self-improvement (RSI)**—studying both how deep neural networks compress information into low-precision, structured weights and how agents can continually expand their own capabilities.
 
-## Current Research
+## Current Research Projects
 
 <div class="focus-grid">
-  <div class="focus-card">
+  <a class="focus-card" href="/projects/environment-based-rsi/">
     <div class="focus-card__title">Environment-Based RSI &amp; Open-Endedness</div>
     <p class="focus-card__body">
-      Studying closed-loop agent&ndash;environment systems where agents modify persistent environments to extend capability and unlock novel tasks via niche creation. Developing formal methods to quantify resource externalization and diagnose environment-induced failure modes.
+      Studying closed-loop agent&ndash;environment systems where agents modify persistent environments to extend capability and unlock novel tasks via niche creation.
     </p>
-  </div>
-  <div class="focus-card">
+    <span class="focus-card__more">Read more &rarr;</span>
+  </a>
+  <a class="focus-card" href="/projects/weight-space-programming/">
     <div class="focus-card__title">Weight-Space Programming for Self-Compressing LLMs</div>
     <p class="focus-card__body">
-      Building agentic harnesses and self-compression loops where an LLM iteratively transforms its own weights to push compression&ndash;capability boundaries, measuring how far self-modification compounds before plateauing.
+      Building agentic harnesses and self-compression loops where an LLM iteratively transforms its own weights to push compression&ndash;capability boundaries.
     </p>
-  </div>
+    <span class="focus-card__more">Read more &rarr;</span>
+  </a>
 </div>
 
 ## Latest Publications
