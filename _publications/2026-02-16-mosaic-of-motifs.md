@@ -1,5 +1,6 @@
 ---
 title: "Algorithmic Simplification of Neural Networks with Mosaic-of-Motifs"
+authors: "Pedram Bakhtiarifard, Tong Chen, Jonathan Wenshøj, Erik B. Dam, Raghavendra Selvan"
 collection: publications
 category: preprints
 permalink: /publication/2026-mosaic-of-motifs
@@ -7,6 +8,7 @@ excerpt: 'We propose Mosaic-of-Motifs (MoMos), a constrained parameterization th
 date: 2026-02-16
 venue: 'arXiv preprint arXiv:2602.14896'
 paperurl: 'https://arxiv.org/abs/2602.14896'
+codeurl: 'https://github.com/saintslab/MoMos'
 citation: 'Bakhtiarifard, P., Chen, T., Wenshøj, J., Dam, E. B., & Selvan, R. (2026). &quot;Algorithmic Simplification of Neural Networks with Mosaic-of-Motifs.&quot; <i>arXiv preprint arXiv:2602.14896</i>.'
 ---
 

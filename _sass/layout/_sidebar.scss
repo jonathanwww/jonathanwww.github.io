@@ -297,7 +297,7 @@
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
-    border-color: #fff transparent;
+    border-color: var(--global-bg-color) transparent;
     z-index: 1;
 
     @include breakpoint($large) {
@@ -311,16 +311,17 @@
 
   a {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     padding-right: 5px;
     padding-top: 2px;
     padding-bottom: 2px;
     color: inherit;
-    font-size: $type-size-5;
+    font-size: 0.9rem;
     text-decoration: none;
 
     &:hover {
-      text-decoration: underline;
+      color: var(--global-link-color);
+      text-decoration: none;
     }
   }
 }

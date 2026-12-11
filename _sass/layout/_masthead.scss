@@ -68,14 +68,13 @@
 
 .masthead__menu-item.selected a {
   color: var(--global-text-color);
-  font-weight: 700;
-  border-bottom: 2px solid var(--global-text-color);
-  pointer-events: none; /* Move this here */
-  cursor: default; /* Move this here too */
+  font-weight: 600;
+  border-bottom: 2px solid var(--global-link-color);
+  pointer-events: none;
+  cursor: default;
 }
 
 .masthead__menu-item.selected a:hover {
   color: var(--global-text-color);
-  border-bottom: 2px solid var(--global-text-color);
-  /* No need to repeat pointer-events and cursor here */
+  border-bottom: 2px solid var(--global-link-color);
 }

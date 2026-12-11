@@ -1,5 +1,6 @@
 ---
 title: "Oscillations Make Neural Networks Robust to Quantization"
+authors: "Jonathan Wenshøj, Bob Pepin, Raghavendra Selvan"
 collection: publications
 category: manuscripts
 permalink: /publication/2025-oscillations-quantization

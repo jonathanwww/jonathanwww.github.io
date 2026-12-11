@@ -1,0 +1,21 @@
+{% include base_path %}
+<article class="pub-item">
+  <div class="pub-title">
+    <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+  </div>
+  {% if post.authors %}
+  <div class="pub-authors">{{ post.authors | replace: "Jonathan Wenshøj", "<strong>Jonathan Wenshøj</strong>" }}</div>
+  {% endif %}
+  <div class="pub-meta">
+    <span class="pub-venue">{{ post.venue }}, {{ post.date | date: "%Y" }}</span>
+    <span class="pub-links">
+      {% if post.paperurl %}
+        <a class="pub-pill" href="{{ post.paperurl }}" target="_blank" rel="noopener">{% if post.paperurl contains "arxiv.org" %}arXiv{% else %}Paper{% endif %}</a>
+      {% endif %}
+      {% if post.codeurl %}
+        <a class="pub-pill" href="{{ post.codeurl }}" target="_blank" rel="noopener">Code</a>
+      {% endif %}
+      <a class="pub-pill" href="{{ base_path }}{{ post.url }}">Details</a>
+    </span>
+  </div>
+</article>

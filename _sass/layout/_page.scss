@@ -36,7 +36,8 @@
 
 .page__title {
   margin-top: 0;
-  line-height: 1;
+  margin-bottom: 0.65em;
+  line-height: 1.25;
 
   & + .page__meta {
     margin-top: -0.5em;
@@ -73,10 +74,11 @@
   }
 
   a {
-    text-decoration: underline;
+    text-decoration: none;
 
     &:hover {
       text-decoration: underline;
+      text-underline-offset: 3px;
 
       img {
         box-shadow: 0 0 10px rgba(#000, 0.25);

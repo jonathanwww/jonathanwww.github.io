@@ -1,5 +1,6 @@
 ---
 title: "Characterizing Learning in Deep Neural Networks using Tractable Algorithmic Complexity Analysis"
+authors: "Pedram Bakhtiarifard, Sophia N. Wilson, Mahmoud H. A. Afifi, Jonathan Wenshøj, Raghavendra Selvan"
 collection: publications
 category: conferences
 permalink: /publication/2026-tractable-algorithmic-complexity
