@@ -171,10 +171,6 @@
   &:hover {
     border-color: var(--global-link-color);
     text-decoration: none !important;
-
-    .focus-card__title {
-      color: var(--global-link-color);
-    }
   }
 
   &__title {
