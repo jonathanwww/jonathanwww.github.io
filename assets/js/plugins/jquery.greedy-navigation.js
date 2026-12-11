@@ -1,45 +1,46 @@
 /*
-* Greedy Navigation
-*
-* http://codepen.io/lukejacksonn/pen/PwmwWV
-*
-*/
+ * Responsive priority-plus navigation
+ * Only collapses links into the mobile hamburger menu when the actual
+ * link content genuinely overflows the available navbar width.
+ */
 
 var $nav = $('#site-nav');
 var $btn = $('#site-nav > .greedy-nav__toggle');
 var $vlinks = $('#site-nav .visible-links');
-var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
+var $vlinks_persist_tail = $vlinks.children('*.persist.tail');
 var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+function getLinksContentWidth() {
+  var total = 0;
+  $vlinks.children().each(function () {
+    total += Math.ceil(this.getBoundingClientRect().width);
+  });
+  return total;
+}
+
 function updateNav() {
+  if (!$nav.length) return;
+  var navWidth = Math.floor($nav[0].getBoundingClientRect().width);
+  var btnWidth = $btn.hasClass('hidden') ? 0 : Math.ceil($btn.outerWidth(true)) + 16;
+  var availableSpace = navWidth - btnWidth;
+  var contentWidth = getLinksContentWidth();
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
+  // Only collapse links when actual link widths exceed available space (mobile)
+  if (contentWidth > availableSpace) {
+    while (contentWidth > availableSpace && $vlinks.children('*:not(.persist)').length > 0) {
+      breaks.push(contentWidth);
+      $vlinks.children('*:not(.persist)').last().prependTo($hlinks);
+      $btn.removeClass('hidden');
+      btnWidth = Math.ceil($btn.outerWidth(true)) + 16;
+      availableSpace = navWidth - btnWidth;
+      contentWidth = getLinksContentWidth();
     }
-
-    // The visible list is not overflowing
   } else {
-
-    // There is space for another item in the nav
+    // Restore collapsed links as soon as there is room
     while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
+      if ($vlinks_persist_tail.length > 0) {
         $hlinks.children().first().insertBefore($vlinks_persist_tail);
       } else {
         $hlinks.children().first().appendTo($vlinks);
@@ -47,7 +48,6 @@ function updateNav() {
       breaks.pop();
     }
 
-    // Hide the dropdown btn if hidden list is empty
     if (breaks.length < 1) {
       $btn.addClass('hidden');
       $btn.removeClass('close');
@@ -55,28 +55,26 @@ function updateNav() {
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
+  $btn.attr('count', breaks.length);
 
-  // update masthead height and the body/sidebar top padding
-  var mastheadHeight = $('.masthead').height();
+  // Keep body/sidebar offset in sync with masthead height
+  var mastheadHeight = $('.masthead').outerHeight() || 64;
   $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
+  if ($('.author__urls-wrapper button').is(':visible')) {
+    $('.sidebar').css('padding-top', '');
   } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
+    $('.sidebar').css('padding-top', mastheadHeight + 'px');
   }
-
 }
-
-// Window listeners
 
 $(window).on('resize', function () {
   updateNav();
 });
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
+if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+  window.screen.orientation.addEventListener('change', function () {
+    updateNav();
+  });
+}
 
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
