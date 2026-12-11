@@ -8,6 +8,7 @@ excerpt: 'We challenge the conventional view that weight oscillations during Qua
 date: 2025-02-01
 venue: 'Transactions on Machine Learning Research (TMLR)'
 paperurl: 'https://arxiv.org/abs/2502.00490'
+codeurl: 'https://github.com/saintslab/osc_reg'
 citation: 'Wenshøj, J., Pepin, B., & Selvan, R. (2025). &quot;Oscillations Make Neural Networks Robust to Quantization.&quot; <i>Transactions on Machine Learning Research (TMLR)</i>.'
 ---
 

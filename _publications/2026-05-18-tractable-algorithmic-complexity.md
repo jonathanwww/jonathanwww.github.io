@@ -8,6 +8,7 @@ excerpt: 'We introduce Quantized Block Decomposition (QuBD) to tractably estimat
 date: 2026-05-18
 venue: 'Advances in Neural Information Processing Systems (NeurIPS)'
 paperurl: 'https://arxiv.org/abs/2605.15551'
+codeurl: 'https://github.com/saintslab/QuBD'
 citation: 'Bakhtiarifard, P., Wilson, S. N., Afifi, M. H. A., Wenshøj, J., & Selvan, R. (2026). &quot;Characterizing Learning in Deep Neural Networks using Tractable Algorithmic Complexity Analysis.&quot; <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.'
 ---
 

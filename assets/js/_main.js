@@ -128,7 +128,7 @@ function setupHeadingPermalinks(root) {
 }
 
 /* ==========================================================================
-   Smooth PJAX navigation with directional menu slide
+   Smooth PJAX navigation with simultaneous page-to-page slide
    ========================================================================== */
 
 (function () {
@@ -139,6 +139,7 @@ function setupHeadingPermalinks(root) {
   const pageCache = new Map();
   let navSeq = 0;
   let activePath = normalizePath(window.location.pathname);
+  let activeTimer = null;
 
   function normalizePath(path) {
     let p = path || "/";
@@ -156,8 +157,9 @@ function setupHeadingPermalinks(root) {
     const p = normalizePath(pathname);
     if (p === "/") return 0;
     if (p.startsWith("/publications/") || p.startsWith("/publication/")) return 1;
-    if (p.startsWith("/year-archive/") || p.startsWith("/posts/") || /^\/\d{4}\//.test(p)) return 2;
-    if (p.startsWith("/cv/")) return 3;
+    if (p.startsWith("/projects/")) return 2;
+    if (p.startsWith("/year-archive/") || p.startsWith("/posts/") || /^\/\d{4}\//.test(p)) return 3;
+    if (p.startsWith("/cv/")) return 4;
     return -1;
   }
 
@@ -175,11 +177,22 @@ function setupHeadingPermalinks(root) {
         if (fromP.startsWith("/publication/") && toP === "/publications/") return "left";
       }
     }
-    return "fade";
+    return "right";
   }
 
-  function getMainContentEl(doc) {
-    return doc.querySelector("#main > .page, #main > .archive");
+  function getStageEl(doc) {
+    return doc.querySelector("#main > .page-stage");
+  }
+
+  function getPanelEl(stage) {
+    if (!stage) return null;
+    for (let i = 0; i < stage.children.length; i++) {
+      const el = stage.children[i];
+      if ((el.classList.contains("page") || el.classList.contains("archive")) && !el.classList.contains("is-sliding-out")) {
+        return el;
+      }
+    }
+    return null;
   }
 
   function fetchPage(url) {
@@ -194,11 +207,12 @@ function setupHeadingPermalinks(root) {
       })
       .then(function (html) {
         const parsed = new DOMParser().parseFromString(html, "text/html");
-        const contentEl = getMainContentEl(parsed);
-        if (!contentEl) throw new Error("No main content container");
+        const stage = getStageEl(parsed);
+        const panel = getPanelEl(stage);
+        if (!panel) throw new Error("No main content panel");
         const data = {
           title: parsed.title,
-          html: contentEl.outerHTML
+          html: panel.outerHTML
         };
         pageCache.set(key, data);
         return data;
@@ -214,9 +228,28 @@ function setupHeadingPermalinks(root) {
       const isSelected = (href === "/") ? (p === "/") : (p === href);
       item.classList.toggle("selected", isSelected);
     });
-    // Close mobile dropdown if open
     $("#site-nav .hidden-links").addClass("hidden");
     $("#site-nav > .greedy-nav__toggle").removeClass("close");
+  }
+
+  function cleanupStage(stage) {
+    if (activeTimer) {
+      clearTimeout(activeTimer);
+      activeTimer = null;
+    }
+    if (!stage) return;
+    Array.prototype.slice.call(stage.children).forEach(function (el) {
+      if (el.classList.contains("is-sliding-out")) {
+        el.remove();
+      }
+    });
+    const current = getPanelEl(stage);
+    if (current) {
+      current.style.transition = "";
+      current.style.transform = "";
+      current.style.willChange = "";
+    }
+    stage.style.minHeight = "";
   }
 
   function swapContent(targetUrl, pushHistory) {
@@ -230,9 +263,9 @@ function setupHeadingPermalinks(root) {
 
     const seq = ++navSeq;
     const direction = getSlideDirection(currentPath, targetPath);
-    const currentEl = getMainContentEl(document);
+    const stage = getStageEl(document);
 
-    if (!currentEl) {
+    if (!stage) {
       window.location.href = targetUrl;
       return;
     }
@@ -240,42 +273,64 @@ function setupHeadingPermalinks(root) {
     activePath = targetPath;
     updateSelectedNav(targetPath);
 
-    const outClass = direction === "right" ? "slide-out-left" : (direction === "left" ? "slide-out-right" : "");
-    const inClass = direction === "right" ? "slide-in-right" : (direction === "left" ? "slide-in-left" : "fade-in-subtle");
-
-    const fetchPromise = fetchPage(urlObj.href);
-    const exitDelay = outClass ? new Promise(function (resolve) {
-      currentEl.classList.remove("slide-in-right", "slide-in-left", "fade-in-subtle");
-      currentEl.classList.add(outClass);
-      setTimeout(resolve, 130);
-    }) : Promise.resolve();
-
-    Promise.all([fetchPromise, exitDelay])
-      .then(function (results) {
+    fetchPage(urlObj.href)
+      .then(function (data) {
         if (seq !== navSeq) return;
-        const data = results[0];
+
+        cleanupStage(stage);
+        const outgoing = getPanelEl(stage);
+
         const temp = document.createElement("div");
         temp.innerHTML = data.html;
-        const nextEl = temp.firstElementChild;
-        if (!nextEl) {
+        const incoming = temp.firstElementChild;
+        if (!incoming || !outgoing) {
           window.location.href = targetUrl;
           return;
         }
 
-        nextEl.classList.add(inClass);
-        const liveCurrent = getMainContentEl(document);
-        if (liveCurrent && liveCurrent.parentNode) {
-          liveCurrent.parentNode.replaceChild(nextEl, liveCurrent);
-        }
+        const oldHeight = outgoing.offsetHeight;
+
+        // Position outgoing absolutely while incoming enters from the adjacent side
+        outgoing.classList.add("is-sliding-out");
+        outgoing.style.position = "absolute";
+        outgoing.style.top = "0";
+        outgoing.style.left = "0";
+        outgoing.style.width = "100%";
+        outgoing.style.pointerEvents = "none";
+        outgoing.style.willChange = "transform";
+        outgoing.style.transform = "translateX(0)";
+
+        const enterFrom = (direction === "right") ? "100%" : "-100%";
+        const exitTo = (direction === "right") ? "-100%" : "100%";
+
+        incoming.style.position = "relative";
+        incoming.style.width = "100%";
+        incoming.style.willChange = "transform";
+        incoming.style.transform = "translateX(" + enterFrom + ")";
+
+        stage.appendChild(incoming);
+
+        const newHeight = incoming.offsetHeight;
+        stage.style.minHeight = Math.max(oldHeight, newHeight) + "px";
+
+        // Force layout reflow so both panels start from their initial offsets
+        void incoming.offsetWidth;
+
+        const slideTransition = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)";
+        outgoing.style.transition = slideTransition;
+        incoming.style.transition = slideTransition;
+
+        outgoing.style.transform = "translateX(" + exitTo + ")";
+        incoming.style.transform = "translateX(0)";
 
         document.title = data.title;
         if (pushHistory) {
           window.history.pushState({ url: urlObj.href }, data.title, urlObj.href);
         }
 
-        setupHeadingPermalinks(nextEl);
+        setupHeadingPermalinks(incoming);
         if (window.MathJax && window.MathJax.typesetPromise) {
-          window.MathJax.typesetPromise([nextEl]);
+          window.MathJax.typesetPromise([incoming]);
         }
 
         if (urlObj.hash) {
@@ -284,12 +339,12 @@ function setupHeadingPermalinks(root) {
             anchor.scrollIntoView();
           }
         } else if (window.scrollY > 0) {
-          window.scrollTo({ top: 0, behavior: "instant" });
+          window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        setTimeout(function () {
-          nextEl.classList.remove(inClass);
-        }, 260);
+        activeTimer = setTimeout(function () {
+          cleanupStage(stage);
+        }, 340);
       })
       .catch(function () {
         if (seq === navSeq) {
@@ -324,16 +379,16 @@ function setupHeadingPermalinks(root) {
   });
 
   $(document).ready(function () {
-    // Seed cache with current page
-    const currentEl = getMainContentEl(document);
-    if (currentEl) {
+    const stage = getStageEl(document);
+    const panel = getPanelEl(stage);
+    if (panel) {
       pageCache.set(normalizePath(window.location.pathname), {
         title: document.title,
-        html: currentEl.outerHTML
+        html: panel.outerHTML
       });
     }
 
-    // Warm top-menu routes so tab transitions are instant
+    // Prefetch top-menu pages so slides start immediately on click
     setTimeout(function () {
       document.querySelectorAll("#site-nav a[href]").forEach(function (link) {
         try {
@@ -343,7 +398,7 @@ function setupHeadingPermalinks(root) {
           }
         } catch (e) {}
       });
-    }, 250);
+    }, 200);
   });
 })();
 

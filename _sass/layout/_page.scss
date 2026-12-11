@@ -14,88 +14,24 @@
   }
 }
 
-/* Smooth directional page transitions */
-@keyframes slideInFromRight {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
+.page-stage {
+  position: relative;
+  overflow: hidden;
 
-@keyframes slideInFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
+  @include breakpoint($medium) {
+    @include span(12 of 12);
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
-@keyframes slideOutToLeft {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-}
-
-@keyframes slideOutToRight {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-}
-
-@keyframes fadeInSubtle {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.slide-in-right {
-  animation: slideInFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.slide-in-left {
-  animation: slideInFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.slide-out-left {
-  animation: slideOutToLeft 0.13s ease-in both;
-}
-
-.slide-out-right {
-  animation: slideOutToRight 0.13s ease-in both;
-}
-
-.fade-in-subtle {
-  animation: fadeInSubtle 0.2s ease-out both;
-}
-
-.page {
   @include breakpoint($large) {
     @include span(10 of 12 last);
     @include prefix(0.5 of 12);
-    @include suffix(2 of 12);
+    @include suffix(1 of 12);
   }
+}
+
+.page {
+  width: 100%;
+  float: none;
 
   .page__inner-wrap {
     @include full();
