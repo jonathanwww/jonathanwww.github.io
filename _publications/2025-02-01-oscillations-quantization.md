@@ -20,4 +20,4 @@ bibtex: |
   }
 ---
 
-Weight oscillations observed during Quantization-Aware Training (QAT) are often treated as undesirable side-effects of the Straight-Through Estimator. Through a theoretical analysis and a novel oscillation-inducing regularizer, we show that weight oscillations are in fact an important mechanism behind quantization robustness, enabling models trained with our regularizer to match QAT performance using simple post-training quantization.
+Weight oscillations observed during Quantization-Aware Training (QAT) are often treated as undesirable side effects of the Straight-Through Estimator. Through a theoretical analysis and a novel oscillation-inducing regularizer, we show that weight oscillations are in fact an important mechanism behind quantization robustness, enabling models trained with our regularizer to match QAT performance using simple post-training quantization.

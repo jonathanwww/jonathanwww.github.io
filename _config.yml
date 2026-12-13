@@ -26,7 +26,7 @@ author:
   avatar           : "profile.png"
   name             : "Jonathan Wenshøj"
   pronouns         : # example: "she/her"  
-  bio              : "ML researcher — model compression, recursive self-improvement, and open-endedness."
+  bio              : "ML researcher — model compression, algorithmic complexity, recursive self-improvement, and agent–environment systems."
   location         : "Copenhagen, Denmark"
   employer         : "University of Copenhagen"
   uri              : # URL
@@ -144,13 +144,16 @@ facebook:
   app_id                 :
   publisher              :
 og_image                 : # Social media default site image (lives in /images/)
-og_description           :  # Social media default site image description
+og_description           : "Jonathan Wenshøj — Machine Learning Researcher at SAINTS Lab, DIKU, University of Copenhagen."
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  type                   : "Person"
+  name                   : "Jonathan Wenshøj"
+  links:
+    - "https://scholar.google.com/citations?user=_CZgA6sAAAAJ"
+    - "https://github.com/jonathanwww"
+    - "https://www.linkedin.com/in/jonathan-wensh%C3%B8j-20a162315"
 
 
 # Analytics

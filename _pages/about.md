@@ -7,9 +7,16 @@ redirect_from:
   - /about.html
 ---
 
-I am an MSc student in Computer Science and Research Assistant at the [Department of Computer Science (DIKU)](https://di.ku.dk/), University of Copenhagen, working with Prof. Raghavendra Selvan.
+I am a Master's student in Computer Science and Research Assistant at [SAINTS Lab](https://saintslab.org/), [Department of Computer Science (DIKU)](https://di.ku.dk/), University of Copenhagen, working with [Prof. Raghavendra Selvan](https://raghavian.saintslab.org/).
 
-My research sits at the intersection of **model compression**, **algorithmic complexity**, and **recursive self-improvement (RSI)**—studying both how deep neural networks compress information into low-precision, structured weights and how agents can continually expand their own capabilities.
+My research explores **model compression**, **algorithmic complexity**, and **recursive self-improvement (RSI)**—from how deep neural networks represent information in low-precision, structured weights to how agents in closed-loop reinforcement learning can continually expand their capabilities by shaping their own weights or environments.
+
+## Research Interests
+
+- **Model Compression** — quantization, pruning, and structured low-precision representations for efficient neural networks.
+- **Algorithmic Complexity** — understanding compressibility, simplicity, and generalization in deep learning.
+- **Recursive Self-Improvement (RSI)** — iterative self-modification and continual capability expansion.
+- **Closed-Loop Agent–Environment Systems** — reinforcement learning, persistent environment modification, and open-endedness.
 
 ## Current Research Projects
 
@@ -17,14 +24,14 @@ My research sits at the intersection of **model compression**, **algorithmic com
   <a class="focus-card" href="/projects/environment-based-rsi/">
     <div class="focus-card__title">Environment-Based RSI &amp; Open-Endedness</div>
     <p class="focus-card__body">
-      Studying closed-loop agent&ndash;environment systems where agents modify persistent environments to extend capability and unlock novel tasks via niche creation.
+      Studying closed-loop agent&ndash;environment systems in reinforcement learning, where agents shape persistent environments to expand capability and unlock novel tasks.
     </p>
     <span class="focus-card__more">Read more &rarr;</span>
   </a>
   <a class="focus-card" href="/projects/weight-space-programming/">
     <div class="focus-card__title">Weight-Space Programming for Self-Compressing LLMs</div>
     <p class="focus-card__body">
-      Building agentic harnesses and self-compression loops where an LLM iteratively transforms its own weights to push compression&ndash;capability boundaries.
+      Exploring iterative weight-space transformations in which language models participate in compressing and refining their own weights.
     </p>
     <span class="focus-card__more">Read more &rarr;</span>
   </a>

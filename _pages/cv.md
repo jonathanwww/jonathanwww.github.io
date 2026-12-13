@@ -37,6 +37,6 @@ redirect_from:
       <div class="cv-entry__title">Research Assistant</div>
       <div class="cv-entry__date">2024 &ndash; Present</div>
     </div>
-    <div class="cv-entry__sub">Department of Computer Science (DIKU), University of Copenhagen &middot; Supervisor: Prof. Raghavendra Selvan</div>
+    <div class="cv-entry__sub"><a href="https://saintslab.org/" target="_blank" rel="noopener">SAINTS Lab</a>, Department of Computer Science (DIKU), University of Copenhagen &middot; Supervisor: <a href="https://raghavian.saintslab.org/" target="_blank" rel="noopener">Prof. Raghavendra Selvan</a></div>
   </div>
 </div>

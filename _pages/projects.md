@@ -13,7 +13,7 @@ author_profile: true
       <a href="/projects/environment-based-rsi/">Environment-Based RSI &amp; Open-Endedness</a>
     </div>
     <p class="project-desc">
-      Investigating closed-loop agent&ndash;environment systems where agents modify persistent environments to extend capability and sustain open-ended niche creation, with a focus on quantifying resource externalization and diagnosing environment-induced failure modes.
+      Investigating closed-loop reinforcement learning settings where agents modify persistent environments to expand capability and sustain open-ended niche creation.
     </p>
     <div class="pub-meta">
       <span class="pub-venue">Ongoing Research &middot; RL &amp; Open-Endedness</span>
@@ -28,7 +28,7 @@ author_profile: true
       <a href="/projects/weight-space-programming/">Weight-Space Programming for Self-Compressing LLMs</a>
     </div>
     <p class="project-desc">
-      Developing an agentic harness and self-compression loop where an LLM iteratively transforms its own weights to push compression&ndash;capability boundaries, measuring how far self-modification compounds before plateauing.
+      Exploring iterative, model-driven weight-space transformations to push compression&ndash;capability trade-offs in large language models.
     </p>
     <div class="pub-meta">
       <span class="pub-venue">Ongoing Research &middot; LLMs &amp; Model Compression</span>
@@ -47,10 +47,10 @@ author_profile: true
       <a href="https://github.com/jonathanwww/PiES" target="_blank" rel="noopener">PiES</a>
     </div>
     <p class="project-desc">
-      A scientific equation workbench built on Eclipse Theia and a standalone Python solver engine (<code>pies_core</code>). Write algebraic equations, inspect unknowns and parameters with live syntax and structural checking (scaling to 5,000+ equations), run sparse or dependency-block solves and parameter sweeps, plot results, and script workflows in Python.
+      An algebraic equation solver with a graphical interface. Write systems of equations, solve for unknowns, run parameter sweeps, plot results, and script workflows in Python.
     </p>
     <div class="pub-meta">
-      <span class="pub-venue">TypeScript &middot; Python &middot; Eclipse Theia</span>
+      <span class="pub-venue">Python &middot; TypeScript</span>
       <span class="pub-links">
         <a class="pub-pill" href="https://github.com/jonathanwww/PiES" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
       </span>
